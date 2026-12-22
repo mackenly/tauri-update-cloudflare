@@ -21,22 +21,22 @@
         ]
     },
     "devDependencies": {
-        "@cloudflare/vitest-pool-workers": "0.22.0",
-        "@cloudflare/workers-types": "^5.20260918.1",
+        "@cloudflare/vitest-plugin": "1.13.2",
+        "@cloudflare/workers-types": "^5.20261211.1",
         "@eslint/js": "10.0.1",
         "@stylistic/eslint-plugin-ts": "^4.4.1",
         "@types/semver": "^7.8.0",
-        "@typescript-eslint/eslint-plugin": "^8.70.0",
+        "@typescript-eslint/eslint-plugin": "^8.75.0",
         "@typescript-eslint/parser": "^8.32.1",
-        "eslint": "^10.10.0",
-        "eslint-config-prettier": "^10.1.8",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.2.0",
         "eslint-config-typescript": "^3.0.0",
-        "eslint-plugin-prettier": "^5.5.6",
-        "prettier": "^3.9.8",
+        "eslint-plugin-prettier": "^5.5.7",
+        "prettier": "^3.10.3",
         "ts-loader": "^9.6.2",
         "typescript": "5.9.3",
-        "vitest": "4.1.11",
-        "wrangler": "^4.135.0"
+        "vitest": "5.1.2",
+        "wrangler": "^4.173.1"
     },
     "dependencies": {
         "semver": "^7.8.6"

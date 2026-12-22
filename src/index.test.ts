@@ -2,15 +2,28 @@ import {
     createExecutionContext,
     waitOnExecutionContext
 } from 'cloudflare:test';
-import { describe, it, expect } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { Env } from '../worker-configuration';
 import worker from '../src';
+import {
+    LATEST_RELEASE_URL,
+    latestRelease,
+    mockFetch
+} from './testUtils/mockFetch';
 
 // For now, you'll need to do something like this to get a correctly-typed
 // `Request` to pass to `worker.fetch()`.
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
 
 describe('handle GET', () => {
+    beforeEach(() => {
+        mockFetch({ [LATEST_RELEASE_URL]: () => Response.json(latestRelease) });
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('responds with 200', async () => {
         const request = new IncomingRequest('http://example.com');
         // Create an empty context to pass to `worker.fetch()`
