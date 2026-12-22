@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import {
     getReleases,
     getLatestRelease,
@@ -6,6 +6,11 @@ import {
     Asset
 } from './github';
 import { Env } from '../../worker-configuration';
+import {
+    LATEST_RELEASE_URL,
+    latestRelease,
+    mockFetch
+} from '../testUtils/mockFetch';
 
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
 
@@ -16,6 +21,18 @@ const env: Env = {
 };
 
 describe('github', () => {
+    beforeEach(() => {
+        mockFetch({
+            [LATEST_RELEASE_URL]: () => Response.json(latestRelease),
+            'http://example.com/test.sig': () => new Response('test signature'),
+            'http://example.com/lol.sig': () => new Response('lol signature')
+        });
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('getReleases', async () => {
         const request = new IncomingRequest('http://example.com');
         const response = await getReleases(request, env);
@@ -38,14 +55,20 @@ describe('github', () => {
 
     it('findAssetSignature', async () => {
         const assets: Asset[] = [
-            { name: 'test.sig', browser_download_url: 'http://example.com' },
-            { name: 'lol.sig', browser_download_url: 'http://example.com/lol' },
+            {
+                name: 'test.sig',
+                browser_download_url: 'http://example.com/test.sig'
+            },
+            {
+                name: 'lol.sig',
+                browser_download_url: 'http://example.com/lol.sig'
+            },
             {
                 name: 'test.zip',
                 browser_download_url: 'http://example.com/test'
             }
         ];
         const signature = await findAssetSignature('test', assets);
-        expect(signature).toContain('Example Domain');
+        expect(signature).toBe('test signature');
     });
 });
